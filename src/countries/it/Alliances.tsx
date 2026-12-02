@@ -83,7 +83,6 @@ export function LawPanel() {
       {t.lawBody.map((p, i) => <p key={i} className="small">{p}</p>)}
       <h3 className="section-sm">{t.lawSources}</h3>
       <ul className="plain small">
-        <li><a href="https://en.wikipedia.org/wiki/Next_Italian_general_election" target="_blank" rel="noopener">Wikipedia, Next Italian general election</a></li>
         <li><a href="https://www.thelocal.it/20261008/latest-italy-approves-new-electoral-law-ahead-of-2027-vote" target="_blank" rel="noopener">The Local, 8 October 2026</a></li>
       </ul>
     </div>
