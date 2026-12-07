@@ -26,10 +26,11 @@ export interface Election {
   src: Src[];
 }
 
-const wiki = (y: number): Src => ({
-  label: `Élection présidentielle française de ${y}, Wikipédia (official results)`,
-  url: `https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_${y}`,
-  date: `${y}-05-01`,
+/** Official results: the Constitutional Council's decisions after each round. */
+const cc = (y: number, n: string, date: string, what: string): Src => ({
+  label: `Conseil constitutionnel, decision ${y}-${n} PDR (${what})`,
+  url: `https://www.conseil-constitutionnel.fr/decision/${y}/${y}${n}PDR.htm`,
+  date,
 });
 
 export const ELECTIONS: Election[] = [
@@ -45,7 +46,7 @@ export const ELECTIONS: Election[] = [
       en: "The FN reached the runoff for the first time. The left called to vote Chirac, and he won with 82%: the firewall at its strongest.",
       fr: "Le FN accède au second tour pour la première fois. La gauche appelle à voter Chirac, élu avec 82 % : le front républicain à son apogée.",
     },
-    src: [wiki(2002)],
+    src: [cc(2002, "109", "2002-04-24", "first-round results"), cc(2002, "111", "2002-05-08", "second-round results")],
   },
   {
     year: 2007, kind: "pres",
@@ -57,7 +58,7 @@ export const ELECTIONS: Election[] = [
     ],
     r2: [{ name: "Nicolas Sarkozy", party: "UMP", pct: 53.06 }, { name: "Ségolène Royal", party: "PS", pct: 46.94 }],
     note: { en: "Sarkozy won over much of the FN vote; Le Pen fell to 10%.", fr: "Sarkozy capte une grande partie de l'électorat FN ; Le Pen tombe à 10 %." },
-    src: [wiki(2007)],
+    src: [cc(2007, "139", "2007-04-25", "first-round results"), cc(2007, "141", "2007-05-10", "second-round results")],
   },
   {
     year: 2012, kind: "pres",
@@ -69,7 +70,7 @@ export const ELECTIONS: Election[] = [
     ],
     r2: [{ name: "François Hollande", party: "PS", pct: 51.64 }, { name: "Nicolas Sarkozy", party: "UMP", pct: 48.36 }],
     note: { en: "Marine Le Pen's first run: 17.9%, the FN's best first round until then.", fr: "Première candidature de Marine Le Pen : 17,9 %, le meilleur premier tour du FN jusque-là." },
-    src: [wiki(2012)],
+    src: [cc(2012, "152", "2012-04-25", "first-round results"), cc(2012, "154", "2012-05-10", "second-round results")],
   },
   {
     year: 2017, kind: "pres",
@@ -84,7 +85,7 @@ export const ELECTIONS: Election[] = [
       en: "The firewall held, but thinner: Le Pen nearly doubled her father's 2002 runoff score. Mélenchon gave no instruction.",
       fr: "Le front républicain tient, mais s'amincit : Le Pen double presque le score de son père en 2002. Mélenchon ne donne pas de consigne.",
     },
-    src: [wiki(2017)],
+    src: [cc(2017, "169", "2017-04-26", "first-round results"), cc(2017, "171", "2017-05-10", "second-round results")],
   },
   {
     year: 2022, kind: "pres",
@@ -99,7 +100,7 @@ export const ELECTIONS: Election[] = [
       en: "Le Pen's best result yet, 41.5%. Most eliminated candidates called to vote Macron; Mélenchon said not one vote for Le Pen, without naming Macron.",
       fr: "Meilleur score de Le Pen, 41,5 %. La plupart des candidats éliminés appellent à voter Macron ; Mélenchon dit pas une voix pour Le Pen, sans nommer Macron.",
     },
-    src: [wiki(2022)],
+    src: [cc(2022, "195", "2022-04-13", "first-round results"), cc(2022, "197", "2022-04-27", "second-round results")],
   },
   {
     year: 2024, kind: "leg",
@@ -113,7 +114,7 @@ export const ELECTIONS: Election[] = [
       fr: "Législatives anticipées. Le RN arrive en tête au premier tour, puis environ 217 candidats se désistent pour lui barrer la route (130 à gauche, 81 chez Ensemble). Le RN et ses alliés finissent troisièmes en sièges : 143, contre 182 pour la gauche et environ 168 pour Ensemble.",
     },
     src: [
-      { label: "Élections législatives françaises de 2024, Wikipédia (first-round shares)", url: "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_fran%C3%A7aises_de_2024", date: "2024-07-08" },
+      { label: "IFES ElectionGuide, National Assembly 2024, round 1 (results source: Ministère de l'Intérieur): RN 29.26% + UXD 3.96%, Union de la gauche 28.06%, Ensemble 20.04%", url: "https://www.electionguide.org/elections/id/4449/", date: "2024-06-30" },
       { label: "LCP, 3 July 2024 (withdrawals)", url: "https://lcp.fr/actualites/legislatives-2024-217-desistements-pour-barrer-la-route-du-pouvoir-au-rn-tour-d-horizon", date: "2024-07-03" },
       { label: "Maire-info, 8 July 2024 (seats)", url: "https://www.maire-info.com/second-tour-des-legislatives-un-resultat-en-trompe-loeil-article2-28795", date: "2024-07-08" },
     ],
@@ -238,11 +239,11 @@ export const FIREWALL: FirewallRow[] = [
 export const FIREWALL_LOG: { date: string; text: T; src: Src }[] = [];
 
 export const POLL_NOW = {
-  label: "Ifop for TF1-LCI, Le Figaro and Fiducial, 13–16 November 2026",
-  url: "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-2027/",
+  label: "Ipsos for Le Monde, Cevipof, Fondation Jean-Jaurès and Institut Montaigne, 26 November–3 December 2026",
+  url: "https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026",
   text: {
-    en: "The latest poll puts Le Pen at 32–36% in the first round and Mélenchon at 17–19.5%, both qualifying in every scenario tested, making a Le Pen–Mélenchon runoff the likeliest. In May, Odoxa had Bardella beating Philippe 52–48 in a runoff, the reverse of two months earlier.",
-    fr: "Le dernier sondage place Le Pen à 32-36 % au premier tour et Mélenchon à 17-19,5 %, tous deux qualifiés dans chaque hypothèse testée, faisant d'un duel Le Pen–Mélenchon le scénario le plus probable. En mai, Odoxa donnait Bardella vainqueur de Philippe au second tour, 52-48, l'inverse de deux mois plus tôt.",
+    en: "The latest poll puts Le Pen at 29.5–34% in the first round and Mélenchon at 17.5%, with Lisnard up to 17%. Le Pen and Mélenchon are first and second in every scenario tested, making a Le Pen–Mélenchon runoff the likeliest. In May, Odoxa had Bardella beating Philippe 52–48 in a runoff, the reverse of two months earlier.",
+    fr: "Le dernier sondage place Le Pen à 29,5-34 % au premier tour et Mélenchon à 17,5 %, avec Lisnard jusqu'à 17 %. Le Pen et Mélenchon sont premiers et deuxièmes dans chaque hypothèse testée, faisant d'un duel Le Pen–Mélenchon le scénario le plus probable. En mai, Odoxa donnait Bardella vainqueur de Philippe au second tour, 52-48, l'inverse de deux mois plus tôt.",
   },
   odoxa: { label: "Odoxa-Mascaret, 20–21 May 2026", url: "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-melenchon-et-philippe-au-coude-a-coude-pour-la-qualification-au-second-tour-bardella-toujours-largement-en-tete-selon-le-sondage-odoxa" },
 };
