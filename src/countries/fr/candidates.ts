@@ -1,6 +1,6 @@
 /* ============================================================
    Candidates
-   The likely field as of November 2026 (plan: everyone polling
+   The likely field as of December 2026 (plan: everyone polling
    about 2% or more, plus leaders of parties with seats). Locked to
    the Constitutional Council's official list in mid-March 2027:
    every official candidate goes in, nobody else stays.
@@ -38,22 +38,27 @@ export interface Candidate {
 export const CANDIDATES: Candidate[] = [
   {
     code: "RN", name: "Marine Le Pen", short: "Le Pen", party: "Rassemblement national",
-    bloc: { en: "Far right", fr: "Extrême droite" }, color: "#0b2f6b", poll: "32–36%",
+    bloc: { en: "Far right", fr: "Extrême droite" }, color: "#0b2f6b", poll: "29.5–34%",
     note: {
       en: "Coded to the RN programme rather than the person. If the Court of Cassation bars Le Pen and Jordan Bardella runs, the codes stay and the name changes.",
       fr: "Codé sur le programme du RN plutôt que sur la personne. Si la Cour de cassation déclare Marine Le Pen inéligible et que Jordan Bardella se présente, les codes restent et seul le nom change.",
     },
   },
-  { code: "LFI", name: "Jean-Luc Mélenchon", short: "Mélenchon", party: "La France insoumise", bloc: { en: "Radical left", fr: "Gauche radicale" }, color: "#c8102e", poll: "17–19.5%" },
-  { code: "HOR", name: "Édouard Philippe", short: "Philippe", party: "Horizons", bloc: { en: "Centre right", fr: "Centre droit" }, color: "#2f6db5", poll: "10–15%" },
-  { code: "PP", name: "Raphaël Glucksmann", short: "Glucksmann", party: "Place publique / Parti socialiste", bloc: { en: "Centre left", fr: "Centre gauche" }, color: "#c42a6d", poll: "8–11.5%" },
-  { code: "LR", name: "Bruno Retailleau", short: "Retailleau", party: "Les Républicains", bloc: { en: "Right", fr: "Droite" }, color: "#1560bd", poll: "4–5%" },
-  { code: "NE", name: "David Lisnard", short: "Lisnard", party: "Nouvelle Énergie", bloc: { en: "Libertarian right", fr: "Droite libérale" }, color: "#6a4fb3", poll: "up to 12%" },
-  { code: "REN", name: "Gabriel Attal", short: "Attal", party: "Renaissance", bloc: { en: "Centre", fr: "Centre" }, color: "#8a6a00", poll: "6%", pollFrom: "Ipsos, 3–9.09.2026" },
-  { code: "ECO", name: "Marine Tondelier", short: "Tondelier", party: "Les Écologistes", bloc: { en: "Green left", fr: "Gauche écologiste" }, color: "#1a7a43", poll: "2–3%" },
-  { code: "REC", name: "Éric Zemmour", short: "Zemmour", party: "Reconquête", bloc: { en: "Far right", fr: "Extrême droite" }, color: "#3b3b46", poll: "3%" },
-  { code: "PCF", name: "Fabien Roussel", short: "Roussel", party: "Parti communiste français", bloc: { en: "Left", fr: "Gauche" }, color: "#9b1b1b", poll: "1.5–2.5%" },
-  { code: "DLF", name: "Nicolas Dupont-Aignan", short: "Dupont-Aignan", party: "Debout la France", bloc: { en: "Sovereigntist right", fr: "Droite souverainiste" }, color: "#2b7a99", poll: "~2%", pollFrom: "Ifop, 22–24.06.2026" },
+  { code: "LFI", name: "Jean-Luc Mélenchon", short: "Mélenchon", party: "La France insoumise", bloc: { en: "Radical left", fr: "Gauche radicale" }, color: "#c8102e", poll: "17.5%" },
+  { code: "HOR", name: "Édouard Philippe", short: "Philippe", party: "Horizons", bloc: { en: "Centre right", fr: "Centre droit" }, color: "#2f6db5", poll: "7.5–12%" },
+  { code: "PP", name: "Raphaël Glucksmann", short: "Glucksmann", party: "Place publique / Parti socialiste", bloc: { en: "Centre left", fr: "Centre gauche" }, color: "#c42a6d", poll: "11–14%" },
+  { code: "LR", name: "Bruno Retailleau", short: "Retailleau", party: "Les Républicains", bloc: { en: "Right", fr: "Droite" }, color: "#1560bd", poll: "3–9%" },
+  { code: "NE", name: "David Lisnard", short: "Lisnard", party: "Nouvelle Énergie", bloc: { en: "Libertarian right", fr: "Droite libérale" }, color: "#6a4fb3", poll: "13.5–17%" },
+  { code: "REN", name: "Gabriel Attal", short: "Attal", party: "Renaissance", bloc: { en: "Centre", fr: "Centre" }, color: "#8a6a00", poll: "3–7.5%" },
+  { code: "ECO", name: "Marine Tondelier", short: "Tondelier", party: "Les Écologistes", bloc: { en: "Green left", fr: "Gauche écologiste" }, color: "#1a7a43", poll: "2.5–3%",
+    note: {
+      en: "On 30 November 2026 she announced an agreement under which Les Écologistes would back Mélenchon. Party members vote on it in mid-December; until then she stays in the field.",
+      fr: "Le 30 novembre 2026, elle a annoncé un accord prévoyant que Les Écologistes soutiennent Jean-Luc Mélenchon. Les adhérents votent à la mi-décembre ; d'ici là, elle reste dans la liste.",
+    },
+  },
+  { code: "REC", name: "Éric Zemmour", short: "Zemmour", party: "Reconquête", bloc: { en: "Far right", fr: "Extrême droite" }, color: "#3b3b46", poll: "3–3.5%" },
+  { code: "PCF", name: "Fabien Roussel", short: "Roussel", party: "Parti communiste français", bloc: { en: "Left", fr: "Gauche" }, color: "#9b1b1b", poll: "2%" },
+  { code: "DLF", name: "Nicolas Dupont-Aignan", short: "Dupont-Aignan", party: "Debout la France", bloc: { en: "Sovereigntist right", fr: "Droite souverainiste" }, color: "#2b7a99", poll: "2%" },
   { code: "DEB", name: "François Ruffin", short: "Ruffin", party: "Debout !", bloc: { en: "Left", fr: "Gauche" }, color: "#b4501f", withdrawn: true,
     note: {
       en: "Withdrew on 21 November 2026 without endorsing anyone. Kept in the published matrix, out of the results.",
@@ -69,7 +74,7 @@ export const ACTIVE = CANDIDATES.filter((c) => !c.withdrawn).map((c) => c.code);
 /** Default runoff matchup: the two candidates polling highest for the second round. Update with the polls. */
 export const LIKELY_RUNOFF: [CandidateCode, CandidateCode] = ["RN", "LFI"];
 
-export const POLL_SOURCE = { label: "Ifop / TF1-LCI, Le Figaro, Fiducial, 13–16.11.2026", url: "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-2027/" };
+export const POLL_SOURCE = { label: "Ipsos / Le Monde, Cevipof, Fondation Jean-Jaurès, Institut Montaigne, 26.11–3.12.2026", url: "https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026" };
 
 export function initials(name: string): string {
   return name.split(/[\s-]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
