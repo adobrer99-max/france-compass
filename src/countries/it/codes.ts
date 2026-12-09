@@ -34,7 +34,6 @@ const MW22: S = { src: "https://pagellapolitica.it/articoli/salario-minimo-mozio
 const WT25: S = { src: "https://pagellapolitica.it/articoli/dibattito-patrimoniale-divisioni-partiti", label: "Pagella Politica, the parties on a wealth tax", date: "2025-11-10" };
 const WT25W: S = { ...WT25, weak: true };
 const WT26: S = { src: "https://pagellapolitica.it/articoli/campo-largo-accordo-patrimoniale", label: "Pagella Politica, the centre-left split on a wealth tax", date: "2026-11-16" };
-const WT26W: S = { ...WT26, weak: true };
 const RDC26: S = { src: "https://quifinanza.it/politica/reddito-cittadinanza-2-0-m5s-proposta-costi/1022498/", label: "QuiFinanza, M5S 'Reddito 2.0' and the allies' replies", date: "2026-11-03" };
 const CL26: S = { src: "https://www.open.online/2026/10/13/campo-largo-trova-intesa-sui-conti-no-scostamento-per-spese-militari/", label: "Open, the centre-left's joint budget resolutions", date: "2026-10-13" };
 const CL26W: S = { ...CL26, weak: true };
@@ -43,7 +42,6 @@ const ALB23: S = { src: "https://www.lapresse.it/politica/2023/11/21/migranti-ta
 const ALB25: S = { src: "https://www.deputatipd.it/files/documenti/162_DL_Albania_una_tragica_farsa_1.pdf", label: "PD deputies' briefing on the 2025 Albania decree", date: "2025-05-15" };
 const UKR26A: S = { src: "https://www.open.online/2026/02/11/decreto-ucraina-governo-fiducia-voto-vannacciani/", label: "Open, Chamber confidence vote on the 2026 Ukraine decree", date: "2026-02-11" };
 const UKR26B: S = { src: "https://www.open.online/2026/02/25/ucraina-dl-senato-fiducia-no-opposizione-calenda/", label: "Open, Senate vote on the 2026 Ukraine decree", date: "2026-02-25" };
-const COAL: S = { src: "https://www.orizzontipolitici.it/coalizioni-a-confronto-campo-largo-centrodestra/", label: "Orizzonti Politici, the coalitions compared (consulted 14 Nov 2026)", date: "2026-11-14", weak: true };
 const EUD24: S = { src: "https://pagellapolitica.it/articoli/pnrr-debito-comune-confronto-programmi-elezioni-europee-2024", label: "Pagella Politica, 2024 European programmes on common debt", date: "2024-05-21", weak: true };
 const PAL25: S = { src: "https://www.open.online/2025/09/24/palestina-riconoscimento-condizinato-meloni-partiti-cosa-faranno/", label: "Open, the parties on recognising Palestine", date: "2025-09-24" };
 const PAL25W: S = { ...PAL25, weak: true };
@@ -65,6 +63,7 @@ const UKR26C: S = { src: "https://www.ilpost.it/2026/02/24/guerra-ucraina-24-feb
 const LEV24: S = { src: "https://www.open.online/2024/05/12/leva-militare-obbligatoria-proposta-salvini-reazioni", label: "Open, reactions to Salvini's military-service proposal", date: "2024-05-12" };
 const LEV24W: S = { ...LEV24, weak: true };
 const CAN25: S = { src: "https://www.fanpage.it/politica/la-destra-continua-la-guerra-alla-cannabis-bocciate-tutte-le-mozioni-in-parlamento-cosa-chiedevano/", label: "Fanpage, Chamber votes on cannabis motions", date: "2025-01-23" };
+const CLP26: S = { src: "https://pagellapolitica.it/articoli/campo-largo-parole-accordo", label: "Pagella Politica, the centre-left looks for words to agree on", date: "2026-11-27" };
 const FN26: S = { src: "https://pagellapolitica.it/articoli/programma-futuro-nazionale-vannacci-elezioni-2027", label: "Pagella Politica, Futuro Nazionale's 2027 programme (consulted 14 Nov 2026)", date: "2026-11-14" };
 
 type Row = [id: number, p: Exclude<Position, "-">, src: S, note?: string];
@@ -94,7 +93,7 @@ export const CODES: Codes = {
   ]),
   PD: rows([
     [1, "A", MW22, "Proposed €9.50 an hour"],
-    [2, "A", WT26, "Schlein: in favour of a tax on the super-rich, which 'can also be done at national level'; no formal proposal yet"],
+    [2, "A", CLP26, "Schlein proposes a minimum 2% tax on fortunes above €100 million"],
     [3, "A", RDC26, "'The principle is shared'; proposes a universal social protection scheme"],
     [4, "A", CL26],
     [5, "A", CIT24, "Prefers ius soli; open to other routes"],
@@ -123,7 +122,7 @@ export const CODES: Codes = {
     [3, "A", RDC26, "Its 'Reddito 2.0'"],
     [4, "A", CL26],
     [5, "A", CIT24, "Ius scholae after a full school cycle; against ius soli"],
-    [7, "D", COAL],
+    [7, "D", CLP26, "Conte won't sign a programme that keeps sending weapons"],
     [8, "A", EUD24, "For green investment"],
     [9, "D", CL26],
     [10, "A", PAL25, "Recognition 'regardless'"],
@@ -164,7 +163,7 @@ export const CODES: Codes = {
     [3, "A", RDC26, "Bonelli: 'certainly a priority'"],
     [4, "A", CL26],
     [5, "A", CIT24, "Ius soli, from its 2022 platform"],
-    [7, "D", COAL],
+    [7, "D", CLP26, "Fratoianni rejected the PD's 'defensive weapons' formula: 'not ours'"],
     [8, "A", EUD24],
     [9, "D", CL26],
     [10, "A", PAL25W, "Opposed the government's conditional motion; wants recognition of the Palestinian Authority"],
@@ -225,7 +224,7 @@ export const CODES: Codes = {
   ]),
   IV: rows([
     [1, "A", CL26, "Signed the centre-left's call for a minimum-wage law"],
-    [2, "D", WT26W, "Renzi calls a wealth tax a hard-to-apply slogan that would drive capital away (reported, not quoted)"],
+    [2, "D", CLP26, "A wealth tax 'would risk driving capital abroad'"],
     [3, "N", RDC26, "Open to talks, after earlier trying to abolish it"],
     [4, "A", CL26],
     [5, "A", CIT24],
@@ -241,6 +240,7 @@ export const CODES: Codes = {
   PE: rows([
     [2, "N", WT26, "Magi: 'no prejudicial closure' but doubts it works; prefers taxing idle capital and large inheritances"],
     [5, "A", CIT24, "Magi: the law is outdated"],
+    [7, "A", CLP26, "Magi: military support is 'a necessary, non-negotiable condition'"],
     [8, "A", EUD24, "Joint list with Italia Viva"],
     [10, "A", PAL25W, "Magi called the conditional motion a 'sleight of hand'"],
     [11, "A", JUS26, "In favour, with doubts on details"],
