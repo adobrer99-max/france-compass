@@ -6,9 +6,12 @@
      left out of that party's match.
 
    Every code carries a dated source. The Grüne adopted their 2027
-   programme on 15 November 2026 and the AfD on 22 November 2026, but
-   neither text is online yet (AfD codes come from its programme
-   motion as dpa quoted it); no other party has one out. So this is still a first pass: most codes come from
+   programme on 14 November 2026 and published it on 7 December 2026;
+   Grüne codes now come from that text. The AfD adopted its programme
+   on 22 November 2026 (not online yet; codes come from its programme
+   motion as dpa quoted it), and the FDP on 6 December 2026 (not online
+   yet; codes come from the FDP's own report). The CDU and SPD have none
+   out. So this is still a first pass: most other codes come from
    the 2022 Landtag programmes, the 2022 CDU–Grüne exploratory paper
    or the government's record, and are marked `weak`. A party's own
    2027 programme or statement replaces them. Never fill a gap from
@@ -43,11 +46,17 @@ const SOND22: S = { src: "https://www.stephaneisel.de/clubs/eisel/news/cdu_grune
 const BDST22: S = { src: "https://steuerzahler.de/fileadmin/user_upload/LV_Nordrhein-Westfalen/Dateien/Wahl2022_Positionen_der_Parteien.pdf", label: "Bund der Steuerzahler NRW, the parties' answers for the 2022 election", date: "2022-04-01", weak: true };
 // Since then.
 const DAR26: S = { src: "https://netzpolitik.org/2026/automatisierte-datenanalyse-in-nrw-palantir-gesetz-nicht-verfassungskonform/", label: "netzpolitik.org, NRW's data-analysis law and the Palantir contract", date: "2026-04-20", weak: true };
-const GRDAR26: S = { src: "https://netzpolitik.org/2026/gruene-palantir-nein-datenanalyse-ja/", label: "netzpolitik.org, 'Grüne: Palantir nein, Datenanalyse ja'", date: "2026-06-22" };
 const CDUPT26: S = { src: "https://www.cdu-nrw.de/cdu-landesparteitag-stellt-weichen-fuer-die-landtagswahl-2027", label: "CDU NRW, 48th state party conference opens work on the 2027 programme", date: "2026-07-04" };
 const FDPVK26: S = { src: "https://www.fdp.de/aus-weniger-wird-mehr-fdp-startet-vorkampagne", label: "FDP, 'Aus weniger wird mehr': FDP NRW starts its pre-campaign", date: "2026-10-07" };
-const GRLDK26: S = { src: "https://www.ad-hoc-news.de/politik/mona-neubaur-fuehrt-nrw-gruene-2027-erneut-in-die-landtagswahl/70506308", label: "dpa via ad-hoc-news, Grüne NRW conference on the 2027 programme draft", date: "2026-11-13" };
 const AFDLA26: S = { src: "https://www.onvista.de/news/2026/11-19-nrw-afd-ringt-um-kurs-bei-abschiebungen-und-integration-0-10-26578071", label: "dpa-AFX via onvista, the AfD NRW executive's motion for the 2027 programme (adopted 22 November 2026)", date: "2026-11-19" };
+const GRP1: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-1-ein-land-der-innovation-und-nachhaltigkeit/", label: "Grüne NRW, 2027 programme, chapter 1 (adopted 14 November 2026)", date: "2026-12-07" };
+const GRP2: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-2-ein-land-der-intakten-lebensgrundlagen/", label: "Grüne NRW, 2027 programme, chapter 2 (adopted 14 November 2026)", date: "2026-12-07" };
+const GRP3: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-3-ein-land-der-chancen/", label: "Grüne NRW, 2027 programme, chapter 3 (adopted 14 November 2026)", date: "2026-12-07" };
+const GRP4: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-4-ein-land-der-solidaritaet/", label: "Grüne NRW, 2027 programme, chapter 4 (adopted 14 November 2026)", date: "2026-12-07" };
+const GRP5: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-5-ein-land-der-freiheit-sicherheit-und-erneuerung", label: "Grüne NRW, 2027 programme, chapter 5 (adopted 14 November 2026)", date: "2026-12-07" };
+const GRP6: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-6-ein-land-der-vielfalt/", label: "Grüne NRW, 2027 programme, chapter 6 (adopted 14 November 2026)", date: "2026-12-07" };
+const FDPLP26: S = { src: "https://www.fdp.de/hoene-fuehrt-fdp-nrw-den-landtagswahlkampf", label: "FDP, 'Höne führt FDP NRW in den Landtagswahlkampf' (state conference adopting the 2027 programme)", date: "2026-12-07" };
+const SPDAFD26: S = { src: "https://table.media/berlin/news/afd-verbotsverfahren-laender-wollen-die-pruefung-der-pruefung-pruefen", label: "Table.Briefings, the states and a working group on an AfD ban case", date: "2026-12-08" };
 const AFDV26: S = { src: "https://www.juedische-allgemeine.de/politik/wuest-bringt-pruefung-eines-afd-verbots-ins-spiel/", label: "Jüdische Allgemeine, Wüst on examining an AfD ban", date: "2026-09-08" };
 
 type Row = [id: number, p: Exclude<Position, "-">, src: S, note?: string];
@@ -67,34 +76,41 @@ export const CODES: Codes = {
     [22, "N", AFDV26, "Wüst: examine a ban first; if it can be banned, a case should follow"],
   ]),
   GRUENE: rows([
-    [1, "A", GR22, "'Unser Ziel ist, dass Bildung für alle beitragsfrei wird'"],
-    [3, "A", GR22, "Integrated schools offer 'the greatest chances'"],
-    [5, "A", GR22],
-    [6, "A", GRDAR26, "Keep automated analysis, but no new contract with Palantir"],
-    [9, "A", GRLDK26, "2027 programme draft: 'ein um acht Jahre vorgezogener Kohleausstieg 2030'"],
+    [1, "A", GRP3, "Third Kita year fee-free and caps on fees now; 'streben wir beitragsfreie Bildung an'"],
+    [3, "A", GRP3, "'Wir ermöglichen deshalb eine verlängerte Grundschulzeit'; more PRIMUS schools and integrated secondary schools"],
+    [5, "A", GRP3, "'Der moderne islamische Religionsunterricht ist auch in Zukunft in NRW ein fester Bestandteil'"],
+    [6, "A", GRP5, "'Beim Einsatz automatisierter Datenanalyse gilt: klare gesetzliche Grundlagen statt Graubereiche'; leave Palantir"],
+    [7, "D", GRP5, "'Flächendeckende und anlasslose Videoüberwachung lehnen wir ab'; only time-limited and local at crime hotspots"],
+    [9, "A", GRP1, "'Den Ausstieg aus der Braunkohle 2030 wollen wir verlässlich umsetzen'"],
     [10, "A", GR22, "Scrap blanket minimum distances for new wind turbines"],
-    [11, "A", GR22, "Solar panels 'should become the standard' on buildings"],
-    [13, "A", GR22, "Extend the rent cap and the Kappungsgrenze"],
-    [15, "A", GR22, "Priority for public transport, cycling and walking"],
+    [11, "A", GRP2, "'Mit der Solarpflicht haben wir zudem Photovoltaik auf Neubauten bereits zum Standard gemacht'"],
+    [13, "A", GRP4, "'Wir wollen die Mietpreisbremse auf mehr Städte ausweiten'"],
+    [14, "N", GRP5, "'Wir wollen die Grunderwerbsteuer auf Bundesebene aufkommensneutral progressiv ausgestalten'"],
+    [15, "A", GRP1, "'Unser Grundsatz lautet daher: Erhalt vor Neu- und Ausbau'"],
     [16, "A", GR22, "A free ticket for pupils and under-18s, paid for by the state"],
-    [17, "A", GR22, "An old-debts fund for towns"],
-    [18, "N", GR22, "Use the room the debt brake allows"],
-    [20, "D", GR22, "Deportation only ever as a last resort"],
-    [21, "D", GR22, "Against long stays in state accommodation"],
+    [17, "A", GRP5, "NRW has taken over almost €9bn; wants a federal–state solution that frees highly indebted towns of excess old debts for good"],
+    [18, "A", GRP5, "'eine Reform der Schuldenbremse, die mehr Spielräume ermöglicht'"],
+    [19, "D", GRP6, "'Bis dahin muss die Bezahlkarte ein neutrales Zahlungsmittel sein'; towns decide whether to use it"],
+    [20, "D", GRP6, "'Abschiebungen nach Afghanistan und Syrien aus NRW lehnen wir ab'"],
+    [21, "D", GRP6, "'Unser Ziel sind kurze Aufenthaltszeiten in den Landesunterkünften'"],
+    [22, "A", GRP6, "'Wir setzen uns deshalb mit höchster Priorität für ein AfD-Verbotsverfahren ein'"],
+    [24, "A", GRP4, "Basic and emergency care close to home; specialised services bundled where there is the experience"],
   ]),
   SPD: rows([
     [1, "A", SPD22, "Free 'from Kita to the master craftsman's certificate'"],
     [16, "A", SPD22, "A free school ticket"],
+    [22, "A", SPDAFD26, "Ott: 'Das Verfahren muss mit Einsetzung der Gruppe unmittelbar beginnen'"],
   ]),
   FDP: rows([
     [1, "A", FDP22, "Make the further Kita years fee-free step by step"],
+    [2, "A", FDPLP26, "Mandatory language tests for four-year-olds"],
     [3, "D", FDP22, "Keep the multi-track school system"],
     [9, "D", FDPVK26, "Höne: 'den vorgezogenen Ausstieg zurückzunehmen'"],
     [13, "N", FDP22, "Keep tenant protection, but evaluate it and cut unnecessary rules"],
-    [14, "A", FDP22, "A tax-free allowance for young families' first home"],
+    [14, "A", FDPLP26, "Höne: 'Grunderwerbsteuer ganz weg!'"],
     [15, "D", FDP22, "Strengthen all modes: 'Auto, Bahn, Bus und Rad'"],
     [18, "D", FDP22, "'Gewöhnen wir uns aber nicht an geliehenes Geld'"],
-    [20, "A", FDP22],
+    [20, "A", FDPLP26, "Alexander Steffen: 'konsequente Rückführung' for those who do not share German values or want to integrate"],
   ]),
   AFD: rows([
     [7, "A", AFDLA26, "Programme motion: more police presence and video surveillance at crime hotspots"],
@@ -109,4 +125,6 @@ export function positionOf(code: CandidateCode, id: number, codes: Codes = CODES
   return codes[code]?.[id]?.p ?? "-";
 }
 
-export const CHANGES: { date: string; candidate: CandidateCode; statement: number; from: Position; to: Position; why: string }[] = [];
+export const CHANGES: { date: string; candidate: CandidateCode; statement: number; from: Position; to: Position; why: string }[] = [
+  { date: "2026-12-07", candidate: "GRUENE", statement: 18, from: "N", to: "A", why: "The 2022 programme only used the room the debt brake allows; the 2027 programme calls for 'eine Reform der Schuldenbremse, die mehr Spielräume ermöglicht'." },
+];
