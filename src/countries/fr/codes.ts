@@ -124,6 +124,10 @@ const GLUP26: S = { src: "https://lcp.fr/actualites/presidentielle-2027-raphael-
 const ROU_RET: S = { src: "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans", label: "Roussel's 2027 campaign site, pensions (consulted 7 Dec 2026)", date: "2026-12-07" };
 const ROU_AUD: S = { src: "https://www.fabienroussel2027.fr/pages/XRvM6DhVKLRek6jmxHS0n/defendre-l-audiovisuel-public-sanctuariser-les-budgets-et-l-independance-des-medias-publics", label: "Roussel's 2027 campaign site, public broadcasting (consulted 7 Dec 2026)", date: "2026-12-07" };
 const ACC26: S = { src: "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les", label: "LCP, the LFI–Écologistes agreement, awaiting the Écologistes members' vote", date: "2026-12-01", weak: true };
+/* ---- Weekly check, 14 December 2026 ---- */
+const ACC26R: S = { src: "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les", label: "LCP, the LFI–Écologistes agreement (approved by the Écologistes' members on 13 Dec 2026)", date: "2026-12-01" };
+const LFI_G4C4: S = { src: "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4", label: "L'Avenir en commun 2027, part 4 ch. 4", date: "2026-11-07" };
+const NE_LCP: S = { src: "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793", label: "LCP, what Lisnard proposes", date: "2026-12-14" };
 
 /** [statement, position, source, note?] */
 type Row = [number, "A" | "N" | "D", S, string?];
@@ -210,7 +214,7 @@ export const CODES: Codes = {
     [47, "N", IF, "Repeal the Carle law, penalise segregating private schools"],
     [48, "D", IF, "Elect the heads of public broadcasters"],
     // second pass
-    [26, "A", ACC26, "The agreement commits to delivering weapons while the war lasts; LFI voted against the 2024 security accord"],
+    [26, "A", ACC26R, "The agreement commits to delivering weapons while the war lasts; LFI voted against the 2024 security accord"],
     // weekly check, 16 Nov 2026: 2027 programme
     [6, "A", LFI_E2C1, "Public poles in strategic sectors: medicines, transport, banking, energy, arms"],
     [19, "D", LFI_F6C2, "\"Sortir de la logique du tout carcéral\""],
@@ -230,6 +234,8 @@ export const CODES: Codes = {
     // statements 65–66 (18 Nov 2026)
     [65, "A", PALJ25, "Mélenchon: a \"victoire morale\", but why wait"],
     [66, "D", YADW26, "Mélenchon welcomed the bill's withdrawal; LFI obstructed it"],
+    // weekly check, 14 Dec 2026
+    [44, "A", LFI_G4C4, "\"Réguler l'installation des médecins\"; no fixed posting period"],
   ]),
   HOR: rows([
     [3, "A", IF, "Cut production taxes by €50bn a year"],
@@ -387,6 +393,8 @@ export const CODES: Codes = {
     [36, "D", NE_NRG, "Net zero by 2050, within an international strategy"],
     [39, "A", NE_STR, "A true popular-initiative referendum"],
     [48, "N", NE_SP, "Privatise France 2; close, merge or sell some other channels"],
+    // weekly check, 14 Dec 2026
+    [44, "D", NE_LCP, "Doctors free to set up where they choose, with incentives for underserved areas"],
   ]),
   REN: rows([
     [2, "A", IF, "A constitutional golden rule on balanced budgets"],

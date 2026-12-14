@@ -208,13 +208,6 @@ export const FIREWALL: FirewallRow[] = [
     ],
   },
   {
-    code: "ECO", for2027: "unknown",
-    record: [
-      { stance: "block", who: "Marine Tondelier, 2024 legislative", quote: { en: "Asked the presidential camp for \"simple, clear commitments\" to withdraw mutually to defeat the RN.", fr: "Demande au camp présidentiel des « engagements simples et clairs » de désistement réciproque pour battre le RN." }, src: S.ps2024a },
-      { stance: "block", who: "Les Écologistes (Yannick Jadot), 2022 runoff", quote: { en: "\"Block the far right by putting an Emmanuel Macron ballot in the box.\"", fr: "« Faire barrage à l'extrême droite en déposant dans l'urne un bulletin Emmanuel Macron. »" }, src: S.lnc2022 },
-    ],
-  },
-  {
     code: "REC", for2027: "unknown",
     record: [
       { stance: "backsRN", who: "Éric Zemmour, 2022 runoff", quote: { en: "\"I call on my voters to vote for Marine Le Pen.\"", fr: "« J'appelle mes électeurs à voter pour Marine Le Pen. »" }, src: S.lnc2022 },

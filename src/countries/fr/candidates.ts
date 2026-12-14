@@ -50,10 +50,10 @@ export const CANDIDATES: Candidate[] = [
   { code: "LR", name: "Bruno Retailleau", short: "Retailleau", party: "Les Républicains", bloc: { en: "Right", fr: "Droite" }, color: "#1560bd", poll: "3–9%" },
   { code: "NE", name: "David Lisnard", short: "Lisnard", party: "Nouvelle Énergie", bloc: { en: "Libertarian right", fr: "Droite libérale" }, color: "#6a4fb3", poll: "13.5–17%" },
   { code: "REN", name: "Gabriel Attal", short: "Attal", party: "Renaissance", bloc: { en: "Centre", fr: "Centre" }, color: "#8a6a00", poll: "3–7.5%" },
-  { code: "ECO", name: "Marine Tondelier", short: "Tondelier", party: "Les Écologistes", bloc: { en: "Green left", fr: "Gauche écologiste" }, color: "#1a7a43", poll: "2.5–3%",
+  { code: "ECO", name: "Marine Tondelier", short: "Tondelier", party: "Les Écologistes", bloc: { en: "Green left", fr: "Gauche écologiste" }, color: "#1a7a43", withdrawn: true,
     note: {
-      en: "On 30 November 2026 she announced an agreement under which Les Écologistes would back Mélenchon. Party members vote on it in mid-December; until then she stays in the field.",
-      fr: "Le 30 novembre 2026, elle a annoncé un accord prévoyant que Les Écologistes soutiennent Jean-Luc Mélenchon. Les adhérents votent à la mi-décembre ; d'ici là, elle reste dans la liste.",
+      en: "Withdrew under the agreement with La France insoumise, which 67% of Les Écologistes' members approved on 13 December 2026: the party backs Mélenchon. Kept in the published matrix, out of the results.",
+      fr: "S'est retirée en vertu de l'accord avec La France insoumise, approuvé le 13 décembre 2026 par 67 % des adhérents des Écologistes : le parti soutient Jean-Luc Mélenchon. Gardée dans la matrice publiée, hors des résultats.",
     },
   },
   { code: "REC", name: "Éric Zemmour", short: "Zemmour", party: "Reconquête", bloc: { en: "Far right", fr: "Extrême droite" }, color: "#3b3b46", poll: "3–3.5%" },
