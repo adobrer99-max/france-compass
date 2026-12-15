@@ -31,7 +31,7 @@ export const CANDIDATES: Candidate[] = [
   { code: "GRUENE", name: "Bündnis 90/Die Grünen", short: "Grüne", party: "Mona Neubaur", bloc: { en: "Greens", de: "Grüne" }, color: "#2f7d32", poll: "17%" },
   { code: "LINKE", name: "Die Linke", short: "Linke", party: "Alexandra Mehdi, Sebastian Merkens", bloc: { en: "Left", de: "Links" }, color: "#b0135c", poll: "7%" },
   { code: "FDP", name: "FDP", short: "FDP", party: "Henning Höne", bloc: { en: "Liberal", de: "Liberal" }, color: "#8a6d00", poll: "3%" },
-  { code: "BSW", name: "Bündnis Sahra Wagenknecht", short: "BSW", party: "Landesverband NRW", bloc: { en: "Left-wing populist", de: "Linkspopulistisch" }, color: "#6d2a5f", poll: "3%",
+  { code: "BSW", name: "Bündnis Sahra Wagenknecht", short: "BSW", party: "Oliver Kayser, Neval Yildirim", bloc: { en: "Left-wing populist", de: "Linkspopulistisch" }, color: "#6d2a5f", poll: "3%",
     note: { en: "Founded in 2024; not in the Landtag.", de: "2024 gegründet; nicht im Landtag." } },
 ];
 
