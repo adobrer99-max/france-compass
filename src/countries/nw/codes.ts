@@ -10,8 +10,10 @@
    Grüne codes now come from that text. The AfD adopted its programme
    on 22 November 2026 (not online yet; codes come from its programme
    motion as dpa quoted it), and the FDP on 6 December 2026 (not online
-   yet; codes come from the FDP's own report). The CDU and SPD have none
-   out. So this is still a first pass: most other codes come from
+   yet; codes come from the FDP's own report). The BSW adopted its
+   programme on 23 November 2026 and Die Linke in September 2026; neither
+   text could be opened yet, so they have no codes. The CDU and SPD have
+   none out. So this is still a first pass: most other codes come from
    the 2022 Landtag programmes, the 2022 CDU–Grüne exploratory paper
    or the government's record, and are marked `weak`. A party's own
    2027 programme or statement replaces them. Never fill a gap from
@@ -57,6 +59,10 @@ const GRP5: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-
 const GRP6: S = { src: "https://gruene-nrw.de/2026/12/landtagswahlprogramm-2027-kapitel-6-ein-land-der-vielfalt/", label: "Grüne NRW, 2027 programme, chapter 6 (adopted 14 November 2026)", date: "2026-12-07" };
 const FDPLP26: S = { src: "https://www.fdp.de/hoene-fuehrt-fdp-nrw-den-landtagswahlkampf", label: "FDP, 'Höne führt FDP NRW in den Landtagswahlkampf' (state conference adopting the 2027 programme)", date: "2026-12-07" };
 const SPDAFD26: S = { src: "https://table.media/berlin/news/afd-verbotsverfahren-laender-wollen-die-pruefung-der-pruefung-pruefen", label: "Table.Briefings, the states and a working group on an AfD ban case", date: "2026-12-08" };
+const KITA26: S = { src: "https://www.land.nrw/pressemitteilung/landesregierung-bringt-drittes-beitragsfreies-kita-jahr-auf-den-weg", label: "Landesregierung NRW, Wüst and Neubaur present a third fee-free Kita year", date: "2026-12-08" };
+const SPDKITA26: S = { src: "https://duesseldorf.t-online.de/region/duesseldorf/id_101532776/kita-beitraege-in-nrw-eltern-koennten-bald-deutlich-entlastet-werden.html", label: "t-online, the SPD group's motion for a third fee-free Kita year", date: "2026-11-17" };
+const FDPSCH26: S = { src: "https://fdp.fraktion.nrw/initiativen/jetzt-dringend-mit-einem-schulden-stopp-die-finanzielle-handlungsfaehigkeit-des-landes-sichern/", label: "FDP Landtag group, motion 'Jetzt dringend mit einem Schulden-Stopp die finanzielle Handlungsfähigkeit des Landes sichern'", date: "2026-04-28" };
+const AFDHH26: S = { src: "https://www.finanznachrichten.de/nachrichten-2026-11/70226007-nrw-opposition-greift-haushaltspolitik-von-cdu-und-gruenen-an-016.htm", label: "dpa-AFX via FinanzNachrichten, the opposition in the Landtag debate on the 2027 budget", date: "2026-11-25" };
 const AFDV26: S = { src: "https://www.juedische-allgemeine.de/politik/wuest-bringt-pruefung-eines-afd-verbots-ins-spiel/", label: "Jüdische Allgemeine, Wüst on examining an AfD ban", date: "2026-09-08" };
 
 type Row = [id: number, p: Exclude<Position, "-">, src: S, note?: string];
@@ -65,7 +71,7 @@ const rows = (list: Row[]) =>
 
 export const CODES: Codes = {
   CDU: rows([
-    [1, "N", SOND22, "Promised relief on Kita fees, not full fee-free Kita"],
+    [1, "N", KITA26, "Wüst: 'Ab dem 1. August 2027 sind die letzten drei Kita-Jahre vor der Einschulung für alle Eltern beitragsfrei'; no pledge for every year"],
     [2, "A", CDUPT26, "'Kinder mit unzureichenden Deutschkenntnissen erhalten verpflichtende Sprachförderung bereits vor der Einschulung'"],
     [6, "A", DAR26, "Interior minister Reul: keep automated data analysis, look for a European replacement for Palantir"],
     [9, "A", SOND22, "'Wir halten am Kohleausstieg 2030 fest'"],
@@ -97,7 +103,7 @@ export const CODES: Codes = {
     [24, "A", GRP4, "Basic and emergency care close to home; specialised services bundled where there is the experience"],
   ]),
   SPD: rows([
-    [1, "A", SPD22, "Free 'from Kita to the master craftsman's certificate'"],
+    [1, "A", SPDKITA26, "Ott: 'Die Beitragsfreiheit für Kitas würde Eltern dagegen deutlich weiterhelfen'; a third fee-free year now, full fee-free Kita in the longer term"],
     [16, "A", SPD22, "A free school ticket"],
     [22, "A", SPDAFD26, "Ott: 'Das Verfahren muss mit Einsetzung der Gruppe unmittelbar beginnen'"],
   ]),
@@ -109,7 +115,7 @@ export const CODES: Codes = {
     [13, "N", FDP22, "Keep tenant protection, but evaluate it and cut unnecessary rules"],
     [14, "A", FDPLP26, "Höne: 'Grunderwerbsteuer ganz weg!'"],
     [15, "D", FDP22, "Strengthen all modes: 'Auto, Bahn, Bus und Rad'"],
-    [18, "D", FDP22, "'Gewöhnen wir uns aber nicht an geliehenes Geld'"],
+    [18, "D", FDPSCH26, "A 2027 budget 'rein aus Steuereinnahmen und den sonstigen Einnahmen finanziert', using neither the cyclical nor the structural room to borrow"],
     [20, "A", FDPLP26, "Alexander Steffen: 'konsequente Rückführung' for those who do not share German values or want to integrate"],
   ]),
   AFD: rows([
@@ -117,6 +123,7 @@ export const CODES: Codes = {
     [9, "D", AFDLA26, "Programme motion: stop the Energiewende and use domestic lignite for power in the long term"],
     [10, "D", AFDLA26, "Programme motion: building new wind turbines should be made harder"],
     [14, "A", BDST22, "Cut the rate to 3.5%"],
+    [18, "D", AFDHH26, "Budget spokesman Hartmut Beucker: 'Die Schuldenparty muss endlich gestoppt werden'"],
     [20, "A", AFDLA26, "Programme motion: 'forcieren' deportations of people obliged to leave, a 'Task Force Rückführung NRW'; individual cases, no collective deportations"],
   ]),
 };
